@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUXÍLIO • HACKERS MC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hm: {
+                            red: '#e62444',
+                            dark: '#0a0a0a',
+                            card: '#18181b',
+                            green: '#16a34a',
+                            yellow: '#f59e0b',
+                            blue: '#2563eb'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-hm-dark to-black min-h-screen text-white">
+    <!-- TELA LOGIN -->
+    <div id="telaKey" class="flex items-center justify-center min-h-screen p-4">
+        <div class="w-full max-w-md bg-hm-card/90 backdrop-blur-sm rounded-2xl p-6 shadow-2xl border border-hm-red/30">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-hm-red/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa fa-shield text-hm-red text-4xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">AUXÍLIO • HACKERS MC</h1>
+                <p class="text-gray-400 mt-1">ACESSO EXCLUSIVO • MEMBROS VIP</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <input type="text" id="inputKey" placeholder="EX: HACKERSMC-XXXX-XXXX-XXXX" class="w-full p-3 rounded-lg bg-hm-dark border border-gray-700 focus:border-hm-red outline-none transition uppercase">
+                </div>
+                <button id="btnValidar" class="w-full bg-hm-red hover:bg-hm-red/90 py-3 rounded-lg font-bold transition shadow-lg shadow-hm-red/20 cursor-pointer">
+                    <i class="fa fa-unlock mr-2"></i> VALIDAR ACESSO
+                </button>
+                <div id="mensagem" class="hidden p-3 rounded-lg text-center font-bold"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA PRINCIPAL -->
+    <div id="telaPrincipal" class="hidden p-4 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-8 pt-4">
+                <h1 class="text-3xl font-bold text-hm-red">AUXÍLIO • HACKERS MC</h1>
+                <p class="text-gray-400 mt-1">Usuário: <span id="usuarioKey" class="text-hm-yellow font-bold"></span></p>
+                <p class="text-xs text-gray-500">Expira: <span id="dataExpira"></span></p>
+            </div>
+
+            <div class="bg-hm-card/80 rounded-xl p-5 mb-6 border border-gray-700">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa fa-crosshairs text-hm-red"></i> SENSIBILIDADE HS</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button class="hs-btn py-3 rounded-lg border border-gray-600 hover:border-hm-red hover:bg-hm-red/10 transition font-medium" data-valor="75">HS 75%</button>
+                    <button class="hs-btn py-3 rounded-lg border border-gray-600 hover:border-hm-red hover:bg-hm-red/10 transition font-medium" data-valor="80">HS 80%</button>
+                    <button class="hs-btn py-3 rounded-lg border border-gray-600 hover:border-hm-red hover:bg-hm-red/10 transition font-medium" data-valor="90">HS 90%</button>
+                    <button class="hs-btn py-3 rounded-lg border border-gray-600 hover:border-hm-red hover:bg-hm-red/10 transition font-medium" data-valor="100">HS 100%</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <button class="func-btn p-4 rounded-xl border border-gray-700 hover:border-hm-blue hover:bg-hm-blue/10 transition text-left">
+                    <i class="fa fa-ban text-hm-blue text-2xl mb-2"></i>
+                    <h4 class="font-bold text-lg">NO RECOIL</h4>
+                    <p class="text-sm text-gray-400">Remove todo o recuo das armas</p>
+                </button>
+                <button class="func-btn p-4 rounded-xl border border-gray-700 hover:border-hm-green hover:bg-hm-green/10 transition text-left">
+                    <i class="fa fa-shield text-hm-green text-2xl mb-2"></i>
+                    <h4 class="font-bold text-lg">BYPASS ANTI-BAN</h4>
+                    <p class="text-sm text-gray-400">Proteção contra detecção</p>
+                </button>
+                <button class="func-btn p-4 rounded-xl border border-gray-700 hover:border-hm-yellow hover:bg-hm-yellow/10 transition text-left">
+                    <i class="fa fa-dot-circle-o text-hm-yellow text-2xl mb-2"></i>
+                    <h4 class="font-bold text-lg">MIRA CHICLETE</h4>
+                    <p class="text-sm text-gray-400">Mira gruda no corpo e cabeça</p>
+                </button>
+                <button class="func-btn p-4 rounded-xl border border-gray-700 hover:border-hm-red hover:bg-hm-red/10 transition text-left">
+                    <i class="fa fa-bolt text-hm-red text-2xl mb-2"></i>
+                    <h4 class="font-bold text-lg">ASSISTÊNCIA BRUTAL</h4>
+                    <p class="text-sm text-gray-400">Correção automática de mira</p>
+                </button>
+            </div>
+
+            <div class="bg-hm-card/80 rounded-xl p-4 border border-gray-700 text-center">
+                <p class="text-gray-400">STATUS: <span id="statusAtivo" class="text-hm-green font-bold">AGUARDANDO ATIVAÇÃO</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ELEMENTOS
+        const inputKey = document.getElementById('inputKey');
+        const btnValidar = document.getElementById('btnValidar');
+        const mensagemEl = document.getElementById('mensagem');
+        const telaKey = document.getElementById('telaKey');
+        const telaPrincipal = document.getElementById('telaPrincipal');
+        const usuarioKey = document.getElementById('usuarioKey');
+        const dataExpiraEl = document.getElementById('dataExpira');
+        const statusAtivo = document.getElementById('statusAtivo');
+
+        // FUNÇÃO MOSTRAR MENSAGEM
+        function mostrarMensagem(texto, cor) {
+            mensagemEl.className = `p-3 rounded-lg text-center font-bold mt-3 ${cor}`;
+            mensagemEl.textContent = texto;
+            mensagemEl.classList.remove('hidden');
+        }
+
+        // PEGA ID ÚNICO DO USUÁRIO
+        function getID() {
+            let id = localStorage.getItem('hmc_user_id');
+            if(!id) {
+                id = 'USR-' + Math.random().toString(36).slice(2,10);
+                localStorage.setItem('hmc_user_id', id);
+            }
+            return id;
+        }
+
+        // VALIDAÇÃO ORIGINAL, EXATA, FUNCIONANDO
+        btnValidar.addEventListener('click', function() {
+            const keyDigitada = inputKey.value.trim().toUpperCase();
+            
+            if(!keyDigitada) {
+                mostrarMensagem("❌ DIGITE SUA KEY!", "bg-red-900/50 border border-red-500 text-red-200");
+                return;
+            }
+
+            const partes = keyDigitada.split('-');
+            if(partes.length !== 4 || partes[0] !== "HACKERSMC") {
+                mostrarMensagem("❌ KEY INVÁLIDA!", "bg-red-900/50 border border-red-500 text-red-200");
+                return;
+            }
+
+            // PEGA DADOS DA KEY
+            const codData = partes[2];
+            let expira;
+
+            if(codData === "999999"){
+                expira = 0;
+            } else {
+                expira = parseInt(codData);
+            }
+
+            // VERIFICA
+            if(expira !==0 && Date.now() > expira){
+                mostrarMensagem("❌ KEY EXPIRADA!", "bg-red-900/50 border border-red-500 text-red-200");
+                return;
+            }
+
+            let usadas = JSON.parse(localStorage.getItem('hmc_usadas') || '[]');
+            if(usadas.includes(keyDigitada)){
+                mostrarMensagem("❌ KEY JÁ USADA!", "bg-red-900/50 border border-red-500 text-red-200");
+                return;
+            }
+
+            usadas.push(keyDigitada);
+            localStorage.setItem('hmc_usadas', JSON.stringify(usadas));
+
+            mostrarMensagem("✅ ACESSO LIBERADO!", "bg-green-900/50 border border-green-500 text-green-200");
+            setTimeout(() => {
+                telaKey.classList.add('hidden');
+                telaPrincipal.classList.remove('hidden');
+                usuarioKey.textContent = keyDigitada;
+                dataExpiraEl.textContent = expira ===0 ? "PERMANENTE" : new Date(expira).toLocaleDateString('pt-BR');
+                statusAtivo.textContent = "SISTEMAS PRONTOS ✅";
+            }, 1200);
+        });
+
+        // FUNÇÕES BOTÕES
+        document.querySelectorAll('.hs-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hs-btn').forEach(b => b.classList.remove('bg-hm-red/20','ring-2','ring-hm-red'));
+                btn.classList.add('bg-hm-red/20','ring-2','ring-hm-red');
+                statusAtivo.textContent = `HS ${btn.dataset.valor}% ATIVADO ✅`;
+            });
+        });
+
+        document.querySelectorAll('.func-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('ring-2');
+                btn.classList.toggle('ring-white');
+                const nome = btn.querySelector('h4').textContent;
+                statusAtivo.textContent = `${nome} ${btn.classList.contains('ring-white')?'ATIVADO ✅':'DESATIVADO ❌'}`;
+            });
+        });
+    </script>
+</body>
+</html>
